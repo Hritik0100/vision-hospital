@@ -1,0 +1,71 @@
+/* ================================
+   DotGrid Base Wrapper
+================================ */
+.dot-grid {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+}
+
+/* ================================
+   Inner Wrapper
+================================ */
+.dot-grid__wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ================================
+   Canvas (Small Dot Friendly)
+================================ */
+.dot-grid__canvas {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+  display: block;
+
+  pointer-events: none;
+
+  /* Improves crisp tiny dots */
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+
+  /* GPU hint */
+  will-change: transform;
+}
+
+/* ================================
+   Optional Helpers
+================================ */
+.dot-grid.fullscreen {
+  width: 100vw;
+  height: 100vh;
+}
+
+.dot-grid.theme-light {
+  background-color: #ffffff;
+}
+
+.dot-grid.theme-dark {
+  background-color: #0e0e11;
+}
+
+/* ================================
+   Reduced Motion Support
+================================ */
+@media (prefers-reduced-motion: reduce) {
+  .dot-grid__canvas {
+    will-change: auto;
+  }
+}

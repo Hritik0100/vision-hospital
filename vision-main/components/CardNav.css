@@ -1,0 +1,234 @@
+.card-nav-container {
+    position: fixed;
+    top: 4.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 900px;
+    z-index: 100;
+}
+
+/* NAV WRAPPER */
+.card-nav {
+    height: 60px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    position: relative;
+    will-change: height;
+}
+
+/* TOP BAR */
+.card-nav-top {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    position: relative;
+    z-index: 2;
+}
+
+/* HAMBURGER */
+.hamburger-menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.hamburger-line {
+    width: 28px;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.3s ease, opacity 0.2s ease;
+    transform-origin: center;
+}
+
+.hamburger-menu.open .hamburger-line:first-child {
+    transform: translateY(4px) rotate(45deg);
+}
+
+.hamburger-menu.open .hamburger-line:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+}
+
+/* LOGO / BRAND */
+.logo-container {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    font-weight: 600;
+    user-select: none;
+}
+
+/* CTA BUTTON */
+.card-nav-cta-button {
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: none;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.card-nav-cta-button:hover {
+    opacity: 0.9;
+}
+
+/* CONTENT AREA */
+.card-nav-content {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 12px;
+    display: flex;
+    gap: 12px;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.card-nav.open .card-nav-content {
+    pointer-events: auto;
+    visibility: visible;
+}
+
+/* NAV CARDS */
+.nav-card {
+    flex: 1;
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    user-select: none;
+}
+
+.nav-card-label {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.4px;
+}
+
+/* LINKS */
+.nav-card-links {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nav-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    /* Slightly increased gap for icon space */
+    font-size: 15px;
+    text-decoration: none;
+    color: inherit;
+    opacity: 0.9;
+    transition: opacity 0.2s ease;
+    height: 24px;
+    /* Fixed height for consistency */
+    overflow: hidden;
+    /* Important for text animation if it goes outside */
+}
+
+.nav-card-link:hover {
+    opacity: 1;
+    /* Keep full opacity on hover for better visibility */
+}
+
+/* --- NEW ICON ANIMATION STYLES --- */
+.nav-link-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    /* Prevent icon shrinking */
+}
+
+.nav-link-dot {
+    width: 5px;
+    height: 5px;
+    background-color: currentColor;
+    border-radius: 50%;
+    position: absolute;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.nav-link-arrow {
+    font-size: 16px;
+    position: absolute;
+    opacity: 0;
+    transform: scale(0.5) translate(-20%, 20%);
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.nav-card-link:hover .nav-link-dot {
+    transform: scale(0);
+    opacity: 0;
+}
+
+.nav-card-link:hover .nav-link-arrow {
+    opacity: 1;
+    transform: scale(1) translate(0, 0);
+}
+
+/* --- NEW LABEL ANIMATION STYLES --- */
+.nav-link-text-wrapper {
+    position: relative;
+    display: inline-block;
+    height: 20px;
+    /* Adjust to match font size approx */
+    overflow: hidden;
+    line-height: 20px;
+}
+
+.nav-link-text-inner {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    /* Polished bezier */
+}
+
+.nav-link-text {
+    display: block;
+    height: 20px;
+    white-space: nowrap;
+}
+
+/* On hover, slide the inner wrapper up by the height of one text item */
+.nav-card-link:hover .nav-link-text-inner {
+    transform: translateY(-20px);
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .card-nav-container {
+        top: 1rem;
+    }
+
+    .card-nav-content {
+        flex-direction: column;
+    }
+
+    .nav-card {
+        min-height: 70px;
+    }
+
+    .card-nav-cta-button {
+        display: none;
+    }
+}
